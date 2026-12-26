@@ -1,0 +1,58 @@
+{
+  // GKD 本地订阅：抖音广告视频极速上滑（2026-12-26 Noma 写）
+  // 导入：GKD → 订阅 → 添加 → 本地订阅，粘贴本文件全部内容
+  // 原理：只匹配广告标识节点 + fastQuery 快速查询，命中后 200ms 内上滑
+  // 注意：若误滑正常视频，把 actionDelay 改大（如 800）；若不触发，抓快照发 Noma 改选择器
+  id: 20261226,
+  name: '抖音广告极速上滑',
+  version: 1,
+  author: 'Noma',
+  apps: [
+    {
+      id: 'com.ss.android.ugc.aweme',
+      name: '抖音',
+      groups: [
+        {
+          key: 0,
+          name: '功能类-广告视频极速上滑',
+          desc: '匹配广告标识后立即上滑，延迟200ms，冷却800ms',
+          fastQuery: true,
+          actionDelay: 200,
+          actionCd: 800,
+          rules: [
+            {
+              key: 0,
+              name: '广告标识-文字',
+              matches: '[text="广告"][visibleToUser=true]',
+              swipeArg: {
+                start: { x: 'width * 0.5', y: 'height * 0.75' },
+                end: { x: 'width * 0.5', y: 'height * 0.25' },
+                duration: 200,
+              },
+            },
+            {
+              key: 1,
+              name: '广告标识-desc',
+              matches: '[desc="广告"][visibleToUser=true]',
+              swipeArg: {
+                start: { x: 'width * 0.5', y: 'height * 0.75' },
+                end: { x: 'width * 0.5', y: 'height * 0.25' },
+                duration: 200,
+              },
+            },
+            {
+              key: 2,
+              name: '赞助标识',
+              matches: '[text^="赞助"][text.length<10][visibleToUser=true]',
+              swipeArg: {
+                start: { x: 'width * 0.5', y: 'height * 0.75' },
+                end: { x: 'width * 0.5', y: 'height * 0.25' },
+                duration: 200,
+              },
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
